@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MacroscopLauncher.Views.ConfirmWindow"
+        Title="Macroscop Launcher"
+        Icon="/Assets/app.ico"
+        Width="420" Height="200"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        WindowDecorations="None"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        Background="{StaticResource Bg}">
+
+  <Grid RowDefinitions="36,*,Auto">
+    <Grid Grid.Row="0" Background="Transparent" PointerPressed="Caption_PointerPressed">
+      <TextBlock Name="TitleText" Classes="caption" Margin="16,0,0,0"/>
+    </Grid>
+
+    <TextBlock Name="MessageText" Grid.Row="1" Margin="18,4,18,0" TextWrapping="Wrap"/>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" Margin="18,12,18,16">
+      <Button Name="CancelButton" Grid.Column="1" Margin="0,0,8,0" Click="No_Click"/>
+      <Button Name="OkButton" Grid.Column="2" Classes="accent" IsDefault="True" Click="Yes_Click"/>
+    </Grid>
+  </Grid>
+</Window>

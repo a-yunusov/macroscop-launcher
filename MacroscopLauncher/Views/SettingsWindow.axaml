@@ -1,0 +1,133 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MacroscopLauncher.ViewModels"
+        xmlns:m="using:MacroscopLauncher"
+        xmlns:ui="using:MacroscopLauncher.Ui"
+        x:Class="MacroscopLauncher.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="Настройки — Macroscop Launcher"
+		Icon="/Assets/app.ico"
+        Width="450" Height="550"
+        MinWidth="450" MinHeight="550"
+        WindowStartupLocation="CenterOwner"
+        WindowDecorations="None"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        Background="{StaticResource Bg}">
+
+	<Grid RowDefinitions="36,*,Auto">
+
+		<Grid Grid.Row="0" ColumnDefinitions="*,Auto" Background="Transparent"
+			  PointerPressed="Caption_PointerPressed">
+			<TextBlock Classes="caption" Text="НАСТРОЙКИ" Margin="16,0,0,0"/>
+			<Button Grid.Column="1" Classes="icon" Content="✕" Click="Cancel_Click" Margin="0,0,8,0"/>
+		</Grid>
+
+		<ScrollViewer Grid.Row="1" Padding="16,2,16,2"
+					  HorizontalScrollBarVisibility="Disabled"
+					  VerticalScrollBarVisibility="Auto">
+			<StackPanel Spacing="14">
+
+				<!-- ПУТЬ -->
+				<StackPanel Spacing="6">
+					<TextBlock Classes="label" Text="Путь до клиента"/>
+					<Grid ColumnDefinitions="*,6,Auto,6,Auto">
+						<TextBox Name="PathBox" Grid.Column="0"
+								 Text="{Binding ClientPath}"
+								 PlaceholderText="MacroscopClient.exe"
+								 ToolTip.Tip="{Binding PathTip}" ToolTip.ShowDelay="350"/>
+						<Button Grid.Column="2" Content="Обзор" Click="Browse_Click"/>
+						<Button Grid.Column="4" Content="Найти" Command="{Binding DetectCommand}"
+								ToolTip.Tip="Искать в стандартных папках установки Macroscop"/>
+					</Grid>
+				</StackPanel>
+
+				<!-- АВТОРИЗАЦИЯ -->
+				<StackPanel Spacing="6">
+					<TextBlock Classes="label" Text="Авторизация"/>
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<TextBox Width="128" Text="{Binding User}" PlaceholderText="Логин"/>
+						<TextBox Width="185" Text="{Binding Password}"
+								 PasswordChar="{Binding PasswordMask}" PlaceholderText="Пароль"/>
+						<CheckBox IsChecked="{Binding ShowPassword}" Content="Показать"
+								  ToolTip.Tip="Показать пароль" VerticalAlignment="Center"/>
+					</StackPanel>
+				</StackPanel>
+
+				<!-- СЕРВЕРЫ -->
+				<StackPanel Spacing="8">
+					<TextBlock Classes="label" Text="Серверы по приоритету"/>
+					<ItemsControl ItemsSource="{Binding Servers}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="m:ServerEntry">
+								<Grid ColumnDefinitions="Auto,205,72,18,28,28,28" Margin="0,0,0,6">
+									<CheckBox Grid.Column="0" IsChecked="{Binding Enabled}"
+											  Margin="0,0,6,0" VerticalAlignment="Center"/>
+									<TextBox Grid.Column="1" Text="{Binding Host}" PlaceholderText="IP адрес"/>
+									<NumericUpDown Grid.Column="2" Value="{Binding Port}"
+												   Minimum="1" Maximum="65535" Increment="1"
+												   ShowButtonSpinner="False" FormatString="0"
+												   Margin="6,0,0,0"/>
+									<Ellipse Grid.Column="3" Width="8" Height="8"
+											 HorizontalAlignment="Center" VerticalAlignment="Center"
+											 Fill="{Binding State, Converter={x:Static ui:Helpers.ProbeBrush}}"/>
+									<Button Grid.Column="4" Classes="icon" Content="↑"
+											HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+											ToolTip.Tip="Выше приоритет"
+											Command="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).MoveUpCommand}"
+											CommandParameter="{Binding}"/>
+									<Button Grid.Column="5" Classes="icon" Content="↓"
+											HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+											ToolTip.Tip="Ниже приоритет"
+											Command="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).MoveDownCommand}"
+											CommandParameter="{Binding}"/>
+									<Button Grid.Column="6" Classes="icon" Content="✕"
+											HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+											ToolTip.Tip="Удалить сервер"
+											Command="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).RemoveServerCommand}"
+											CommandParameter="{Binding}"/>
+								</Grid>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+					<Button Content="Добавить сервер" HorizontalAlignment="Left"
+							Command="{Binding AddServerCommand}"/>
+				</StackPanel>
+
+				<!-- ПОВЕДЕНИЕ -->
+				<StackPanel Spacing="8">
+					<TextBlock Classes="label" Text="Поведение"/>
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<TextBlock Text="Таймаут, мс" VerticalAlignment="Center"/>
+						<NumericUpDown Width="96" Value="{Binding TimeoutMs}"
+									   Minimum="200" Maximum="15000" Increment="100"
+									   ShowButtonSpinner="False" FormatString="0"/>
+					</StackPanel>
+					<CheckBox IsChecked="{Binding AskCloseRunningClient}"
+							  Content="Спрашивать о закрытии запущенного клиента"
+							  ToolTip.Tip="Если выключено — закрывать молча"/>
+					<CheckBox IsChecked="{Binding HideToTrayAfterConnect}"
+							  Content="Сворачивать в трей после запуска"/>
+				</StackPanel>
+
+				<!-- LINUX -->
+				<StackPanel Spacing="6" IsVisible="{Binding IsLinux}">
+					<TextBlock Classes="label" Text="LINUX / WINE"/>
+					<Grid ColumnDefinitions="110,10,*">
+						<TextBox Grid.Column="0" Text="{Binding WineBinary}" PlaceholderText="wine"/>
+						<TextBox Grid.Column="2" Text="{Binding WinePrefix}" PlaceholderText="WINEPREFIX (пусто = по умолчанию)"/>
+					</Grid>
+				</StackPanel>
+
+				<TextBlock Text="{Binding Error}" Foreground="{StaticResource Bad}" TextWrapping="Wrap"/>
+			</StackPanel>
+		</ScrollViewer>
+
+		<Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,8,Auto" Margin="16,10,16,14">
+			<Button Grid.Column="0" Content="Проверить связь"
+					Command="{Binding CheckAllCommand}" IsEnabled="{Binding !IsChecking}"/>
+			<Button Grid.Column="2" Content="Отмена" Click="Cancel_Click"/>
+			<Button Grid.Column="4" Classes="accent" Content="Сохранить" Click="Save_Click" IsDefault="True"/>
+		</Grid>
+	</Grid>
+</Window>

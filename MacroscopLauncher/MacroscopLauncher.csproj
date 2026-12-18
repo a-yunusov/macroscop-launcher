@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>MacroscopLauncher</RootNamespace>
+		<AssemblyName>MacroscopLauncher</AssemblyName>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<ApplicationIcon>Assets\app.ico</ApplicationIcon>
+		<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Avalonia" Version="12.2.*" />
+		<PackageReference Include="Avalonia.Desktop" Version="12.2.*" />
+		<PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.*" />
+		<PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.*" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.*" />
+		<PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.*" Condition="'$(Configuration)'=='Debug'" />
+		<AvaloniaResource Include="Assets\**" />
+	</ItemGroup>
+</Project>

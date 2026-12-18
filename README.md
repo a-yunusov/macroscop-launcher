@@ -1,6 +1,6 @@
 # Macroscop Launcher
 
-Минималистичный лаунчер [Macroscop Client](https://macroscop.com) с автоматическим подключением к доступному серверу из списка.
+Лаунчер [Macroscop Client](https://macroscop.com) с автоматическим подключением к доступному серверу из списка.
 
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue)
 ![.NET](https://img.shields.io/badge/.NET-10-purple)

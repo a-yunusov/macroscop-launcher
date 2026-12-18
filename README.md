@@ -37,20 +37,30 @@
 
 ## Конфигурация
 
-Файл config.json хранится в:
-• Windows: %LOCALAPPDATA%\Programs\MacroscopLauncher\config.json
-• Linux: ~/.local/share/MacroscopLauncher/config.json
+Файл `config.json` хранится в:
+* **Windows:** `%LOCALAPPDATA%\Programs\MacroscopLauncher\config.json`
+* **Linux:** `~/.local/share/MacroscopLauncher/config.json`
 
 ## Логирование
 
-Только ошибки. Файл errors.log в той же папке, что и конфиг. Ротация: 1 МБ × 2 файла.
+Записываются только ошибки в файл `errors.log` (находится в той же папке, что и конфиг).  
+**Ротация:** 1 МБ × 2 файла.
 
 ## Сборка
 
+**Windows (x64):**
+```bash
 dotnet publish MacroscopLauncher/MacroscopLauncher.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish/win
+```
+
+**Linux (x64):**
+```bash
 dotnet publish MacroscopLauncher/MacroscopLauncher.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish/linux
+```
 
 ## Структура
+
+```text
 MacroscopLauncher/
 ├─ MacroscopLauncher.csproj
 ├─ Program.cs
@@ -67,3 +77,5 @@ MacroscopLauncher/
    ├─ MainWindow.axaml
    ├─ SettingsWindow.axaml
    └─ ConfirmWindow.axaml
+```
+
